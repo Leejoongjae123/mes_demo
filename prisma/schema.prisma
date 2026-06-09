@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model ProductModel {
+  id            String    @id @default(cuid())
+  code          String    @unique
+  name          String
+  category      String
+  assemblyHours Float
+  orders        Order[]
+  bomItems      BomItem[]
+}
+
+model Order {
+  id        String            @id @default(cuid())
+  orderNo   String            @unique
+  modelId   String
+  model     ProductModel      @relation(fields: [modelId], references: [id])
+  quantity  Int
+  dueDate   DateTime
+  isUrgent  Boolean           @default(false)
+  status    String            @default("PENDING")
+  schedules ProcessSchedule[]
+  createdAt DateTime          @default(now())
+}
+
+model ProcessSchedule {
+  id           String    @id @default(cuid())
+  orderId      String
+  order        Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  stage        String
+  plannedStart DateTime
+  plannedEnd   DateTime
+  actualStart  DateTime?
+  actualEnd    DateTime?
+  status       String    @default("PENDING")
+}
+
+model BomItem {
+  id       String       @id @default(cuid())
+  modelId  String
+  model    ProductModel @relation(fields: [modelId], references: [id])
+  partCode String
+  partName String
+  quantity Float
+}
+
+model User {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+  role     String
+  name     String
+}
