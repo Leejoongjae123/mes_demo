@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { orders, productModels, bomItems, processSchedules, generateId } from "@/lib/dummy-data"
 import { parseOrdersExcel, parseBomExcel, parseModelsExcel } from "@/lib/excel/import"
 import { scheduleBackward } from "@/lib/scheduler/backward"
 
@@ -22,9 +22,9 @@ export async function POST(req: NextRequest) {
   if (type === "orders") {
     const rows = parseOrdersExcel(buffer)
     for (const row of rows) {
-      const model = await prisma.productModel.findUnique({ where: { code: row.modelCode } })
+      const model = productModels.find((m) => m.code === row.modelCode)
       if (!model) continue
-      const existing = await prisma.order.findUnique({ where: { orderNo: row.orderNo } })
+      const existing = orders.find((o) => o.orderNo === row.orderNo)
       if (existing) continue
 
       const slots = scheduleBackward({
@@ -34,48 +34,55 @@ export async function POST(req: NextRequest) {
         isUrgent: row.isUrgent,
       })
 
-      await prisma.order.create({
-        data: {
-          orderNo: row.orderNo,
-          modelId: model.id,
-          quantity: row.quantity,
-          dueDate: new Date(row.dueDate),
-          isUrgent: row.isUrgent,
-          status: row.isUrgent ? "URGENT" : "PENDING",
-          schedules: {
-            create: slots.map((s) => ({
-              stage: s.stage,
-              plannedStart: s.plannedStart,
-              plannedEnd: s.plannedEnd,
-              status: "PENDING",
-            })),
-          },
-        },
-      })
+      const order = {
+        id: generateId(),
+        orderNo: row.orderNo,
+        modelId: model.id,
+        quantity: row.quantity,
+        dueDate: new Date(row.dueDate),
+        isUrgent: row.isUrgent,
+        status: row.isUrgent ? "URGENT" : "PENDING",
+        createdAt: new Date(),
+      }
+      orders.push(order)
+
+      const newSchedules = slots.map((s) => ({
+        id: generateId(),
+        orderId: order.id,
+        stage: s.stage,
+        plannedStart: s.plannedStart,
+        plannedEnd: s.plannedEnd,
+        actualStart: null,
+        actualEnd: null,
+        status: "PENDING" as const,
+      }))
+      processSchedules.push(...newSchedules)
       created++
     }
   } else if (type === "models") {
     const rows = parseModelsExcel(buffer)
     for (const row of rows) {
-      await prisma.productModel.upsert({
-        where: { code: row.code },
-        update: { name: row.name, category: row.category, assemblyHours: row.assemblyHours },
-        create: row,
-      })
+      const existing = productModels.find((m) => m.code === row.code)
+      if (existing) {
+        existing.name = row.name
+        existing.category = row.category
+        existing.assemblyHours = row.assemblyHours
+      } else {
+        productModels.push({ id: generateId(), ...row })
+      }
       created++
     }
   } else if (type === "bom") {
     const rows = parseBomExcel(buffer)
     for (const row of rows) {
-      const model = await prisma.productModel.findUnique({ where: { code: row.modelCode } })
+      const model = productModels.find((m) => m.code === row.modelCode)
       if (!model) continue
-      await prisma.bomItem.create({
-        data: {
-          modelId: model.id,
-          partCode: row.partCode,
-          partName: row.partName,
-          quantity: row.quantity,
-        },
+      bomItems.push({
+        id: generateId(),
+        modelId: model.id,
+        partCode: row.partCode,
+        partName: row.partName,
+        quantity: row.quantity,
       })
       created++
     }

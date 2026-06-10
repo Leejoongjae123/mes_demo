@@ -1,14 +1,18 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { processSchedules, orders, productModels } from "@/lib/dummy-data"
 
 export async function GET() {
   const session = await auth()
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
-  const schedules = await prisma.processSchedule.findMany({
-    include: { order: { include: { model: true } } },
-    orderBy: { plannedStart: "asc" },
-  })
-  return NextResponse.json(schedules)
+  const result = processSchedules
+    .map((s) => {
+      const order = orders.find((o) => o.id === s.orderId)
+      const model = order ? productModels.find((m) => m.id === order.modelId) ?? null : null
+      return { ...s, order: order ? { ...order, model } : null }
+    })
+    .sort((a, b) => a.plannedStart.getTime() - b.plannedStart.getTime())
+
+  return NextResponse.json(result)
 }

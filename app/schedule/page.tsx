@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
-import { prisma } from "@/lib/prisma"
+import { orders as allOrders, processSchedules, productModels } from "@/lib/dummy-data"
 import { GanttChart } from "@/components/gantt/GanttChart"
 import { KpiCheckPanel } from "@/components/kpi/KpiCheckPanel"
 import { StageOrderPanel } from "@/components/schedule/StageOrderPanel"
@@ -13,13 +13,15 @@ export default async function SchedulePage() {
   const role = (session.user as { role?: string })?.role
   if (role !== "MANAGER") redirect("/dashboard")
 
-  const orders = await prisma.order.findMany({
-    include: {
-      model: true,
-      schedules: { orderBy: { plannedStart: "asc" } },
-    },
-    orderBy: { dueDate: "asc" },
-  })
+  const orders = [...allOrders]
+    .sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime())
+    .map((o) => ({
+      ...o,
+      model: productModels.find((m) => m.id === o.modelId) ?? { id: "", code: "N/A", name: "N/A", category: "", assemblyHours: 0 },
+      schedules: processSchedules
+        .filter((s) => s.orderId === o.id)
+        .sort((a, b) => a.plannedStart.getTime() - b.plannedStart.getTime()),
+    }))
 
   const serialized = orders.map((o) => ({
     ...o,

@@ -98,9 +98,21 @@
   },
   "hotPaths": [
     {
+      "path": "",
+      "accessCount": 20,
+      "lastAccessed": 1781061619883,
+      "type": "directory"
+    },
+    {
       "path": "lib\\prisma.ts",
-      "accessCount": 12,
-      "lastAccessed": 1781015104452,
+      "accessCount": 15,
+      "lastAccessed": 1781061212350,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 13,
+      "lastAccessed": 1781061623614,
       "type": "file"
     },
     {
@@ -111,15 +123,9 @@
     },
     {
       "path": "prisma\\seed.ts",
-      "accessCount": 8,
-      "lastAccessed": 1781015288747,
+      "accessCount": 10,
+      "lastAccessed": 1781061234723,
       "type": "file"
-    },
-    {
-      "path": "",
-      "accessCount": 8,
-      "lastAccessed": 1781016025552,
-      "type": "directory"
     },
     {
       "path": "app\\layout.tsx",
@@ -146,39 +152,81 @@
       "type": "file"
     },
     {
+      "path": "prisma\\schema.prisma",
+      "accessCount": 6,
+      "lastAccessed": 1781061210451,
+      "type": "file"
+    },
+    {
+      "path": "lib\\seed-runner.ts",
+      "accessCount": 6,
+      "lastAccessed": 1781061228322,
+      "type": "file"
+    },
+    {
+      "path": "lib\\auth.ts",
+      "accessCount": 6,
+      "lastAccessed": 1781061290111,
+      "type": "file"
+    },
+    {
       "path": "docs\\superpowers\\specs\\2026-06-09-mes-scheduling-design.md",
       "accessCount": 5,
       "lastAccessed": 1781009781643,
       "type": "file"
     },
     {
-      "path": "package.json",
-      "accessCount": 5,
-      "lastAccessed": 1781016122886,
-      "type": "file"
-    },
-    {
-      "path": "prisma\\schema.prisma",
-      "accessCount": 4,
-      "lastAccessed": 1781013101292,
-      "type": "file"
-    },
-    {
-      "path": "lib\\seed-runner.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781015192110,
-      "type": "file"
-    },
-    {
-      "path": "lib\\auth.ts",
-      "accessCount": 3,
-      "lastAccessed": 1781014752740,
-      "type": "file"
-    },
-    {
       "path": "prisma.config.ts",
-      "accessCount": 3,
-      "lastAccessed": 1781015282710,
+      "accessCount": 5,
+      "lastAccessed": 1781061234822,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\conflict.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061296090,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\orders\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061304057,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\orders\\[id]\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061311281,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\schedules\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061313887,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\schedules\\[id]\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061324968,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\models\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061328585,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\seed\\route.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061421158,
+      "type": "file"
+    },
+    {
+      "path": "__tests__\\scheduler\\conflict.test.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781061470495,
       "type": "file"
     },
     {
@@ -206,12 +254,6 @@
       "type": "file"
     },
     {
-      "path": "__tests__\\scheduler\\conflict.test.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781013287473,
-      "type": "file"
-    },
-    {
       "path": "components\\schedule\\ConflictAlert.tsx",
       "accessCount": 2,
       "lastAccessed": 1781013864117,
@@ -230,15 +272,33 @@
       "type": "file"
     },
     {
-      "path": "app\\api\\seed\\route.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781015170758,
-      "type": "file"
-    },
-    {
       "path": "components\\ui\\RoleGuard.tsx",
       "accessCount": 2,
       "lastAccessed": 1781015570079,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\types.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781061232834,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\backward.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781061233342,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\forward.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781061234265,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\businessDays.ts",
+      "accessCount": 2,
+      "lastAccessed": 1781061241391,
       "type": "file"
     },
     {
@@ -326,36 +386,6 @@
       "type": "file"
     },
     {
-      "path": "lib\\scheduler\\types.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013108695,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\businessDays.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013113054,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\backward.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013116914,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\forward.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013120877,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\conflict.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013124731,
-      "type": "file"
-    },
-    {
       "path": "__tests__\\scheduler\\businessDays.test.ts",
       "accessCount": 1,
       "lastAccessed": 1781013144739,
@@ -365,36 +395,6 @@
       "path": "__tests__\\scheduler\\forward.test.ts",
       "accessCount": 1,
       "lastAccessed": 1781013155245,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\orders\\route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013403548,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\orders\\[id]\\route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013408534,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\schedules\\route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013410668,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\schedules\\[id]\\route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013421302,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\models\\route.ts",
-      "accessCount": 1,
-      "lastAccessed": 1781013423855,
       "type": "file"
     }
   ],

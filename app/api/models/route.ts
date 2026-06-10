@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { productModels, generateId } from "@/lib/dummy-data"
 
 export async function GET() {
   const session = await auth()
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  const models = await prisma.productModel.findMany({ orderBy: { code: "asc" } })
-  return NextResponse.json(models)
+  const sorted = [...productModels].sort((a, b) => a.code.localeCompare(b.code))
+  return NextResponse.json(sorted)
 }
 
 export async function POST(req: NextRequest) {
@@ -16,6 +16,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
   const body = await req.json()
-  const model = await prisma.productModel.create({ data: body })
+  const model = {
+    id: generateId(),
+    code: body.code,
+    name: body.name,
+    category: body.category,
+    assemblyHours: Number(body.assemblyHours),
+  }
+  productModels.push(model)
   return NextResponse.json(model, { status: 201 })
 }

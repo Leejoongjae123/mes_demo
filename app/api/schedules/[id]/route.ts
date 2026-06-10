@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { processSchedules, orders, productModels } from "@/lib/dummy-data"
 import { addBusinessDays } from "@/lib/scheduler/businessDays"
 import { findConflicts } from "@/lib/scheduler/conflict"
 import type { ProcessStage, ScheduleSlot } from "@/lib/scheduler/types"
@@ -15,14 +15,16 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   const { id } = await params
   const body = await req.json()
 
-  const schedule = await prisma.processSchedule.findUnique({
-    where: { id },
-    include: { order: { include: { model: true, schedules: true } } },
-  })
+  const schedule = processSchedules.find((s) => s.id === id)
   if (!schedule) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
+  const order = orders.find((o) => o.id === schedule.orderId)
+  if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 })
+
+  const model = productModels.find((m) => m.id === order.modelId)
+  if (!model) return NextResponse.json({ error: "Model not found" }, { status: 404 })
+
   const newStart = new Date(body.plannedStart)
-  const model = schedule.order.model
   const assemblyDays = Math.ceil(model.assemblyHours / 8)
 
   const stageDays: Record<ProcessStage, number> = {
@@ -53,15 +55,16 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   }
 
   for (const slot of updatedSlots) {
-    await prisma.processSchedule.updateMany({
-      where: { orderId: schedule.orderId, stage: slot.stage },
-      data: { plannedStart: slot.plannedStart, plannedEnd: slot.plannedEnd },
-    })
+    const existing = processSchedules.find(
+      (s) => s.orderId === schedule.orderId && s.stage === slot.stage
+    )
+    if (existing) {
+      existing.plannedStart = slot.plannedStart
+      existing.plannedEnd = slot.plannedEnd
+    }
   }
 
-  const updated = await prisma.processSchedule.findMany({
-    where: { orderId: schedule.orderId },
-  })
+  const updated = processSchedules.filter((s) => s.orderId === schedule.orderId)
   return NextResponse.json(updated)
 }
 
@@ -72,13 +75,12 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
   const { id } = await params
   const { status, actualStart, actualEnd } = await req.json()
 
-  const updated = await prisma.processSchedule.update({
-    where: { id },
-    data: {
-      status,
-      actualStart: actualStart ? new Date(actualStart) : undefined,
-      actualEnd: actualEnd ? new Date(actualEnd) : undefined,
-    },
-  })
-  return NextResponse.json(updated)
+  const schedule = processSchedules.find((s) => s.id === id)
+  if (!schedule) return NextResponse.json({ error: "Not found" }, { status: 404 })
+
+  if (status) schedule.status = status
+  if (actualStart) schedule.actualStart = new Date(actualStart)
+  if (actualEnd) schedule.actualEnd = new Date(actualEnd)
+
+  return NextResponse.json(schedule)
 }

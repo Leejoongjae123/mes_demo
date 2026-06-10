@@ -1,24 +1,32 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
-import { prisma } from "@/lib/prisma"
+import { processSchedules, orders, productModels } from "@/lib/dummy-data"
 import { createScheduleExcel } from "@/lib/excel/export"
 
 export async function GET() {
   const session = await auth()
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
-  const schedules = await prisma.processSchedule.findMany({
-    include: { order: { include: { model: true } } },
-    orderBy: [{ order: { dueDate: "asc" } }, { plannedStart: "asc" }],
-  })
+  const sorted = [...processSchedules]
+    .map((s) => {
+      const order = orders.find((o) => o.id === s.orderId)
+      const model = order ? productModels.find((m) => m.id === order.modelId) : null
+      return { s, order, model }
+    })
+    .filter((x) => x.order && x.model)
+    .sort((a, b) => {
+      const dueDiff = a.order!.dueDate.getTime() - b.order!.dueDate.getTime()
+      if (dueDiff !== 0) return dueDiff
+      return a.s.plannedStart.getTime() - b.s.plannedStart.getTime()
+    })
 
-  const rows = schedules.map((s) => ({
-    orderNo: s.order.orderNo,
-    modelCode: s.order.model.code,
+  const rows = sorted.map(({ s, order, model }) => ({
+    orderNo: order!.orderNo,
+    modelCode: model!.code,
     stage: s.stage,
     plannedStart: s.plannedStart,
     plannedEnd: s.plannedEnd,
-    dueDate: s.order.dueDate,
+    dueDate: order!.dueDate,
     status: s.status,
   }))
 

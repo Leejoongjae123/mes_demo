@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma"
+import { processSchedules } from "@/lib/dummy-data"
 import type { ProcessStage, ScheduleSlot } from "./types"
 
 export function isOverlapping(startA: Date, endA: Date, startB: Date, endB: Date): boolean {
@@ -12,16 +12,14 @@ export async function findConflicts(
   const conflicts: { stage: ProcessStage; conflictingOrderId: string }[] = []
 
   for (const slot of slots) {
-    const existing = await prisma.processSchedule.findFirst({
-      where: {
-        stage: slot.stage,
-        status: { not: "COMPLETED" },
-        ...(excludeOrderId ? { order: { id: { not: excludeOrderId } } } : {}),
-        plannedStart: { lt: slot.plannedEnd },
-        plannedEnd: { gt: slot.plannedStart },
-      },
-      include: { order: true },
-    })
+    const existing = processSchedules.find(
+      (s) =>
+        s.stage === slot.stage &&
+        s.status !== "COMPLETED" &&
+        (excludeOrderId ? s.orderId !== excludeOrderId : true) &&
+        s.plannedStart < slot.plannedEnd &&
+        s.plannedEnd > slot.plannedStart
+    )
 
     if (existing) {
       conflicts.push({

@@ -1,6 +1,4 @@
-import { describe, it, expect, vi } from "vitest"
-
-vi.mock("@/lib/prisma", () => ({ prisma: {} }))
+import { describe, it, expect } from "vitest"
 
 import { isOverlapping } from "@/lib/scheduler/conflict"
 

@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
-import { prisma } from "@/lib/prisma"
+import { processSchedules, orders, productModels } from "@/lib/dummy-data"
 import { TodayTaskList } from "@/components/process/TodayTaskList"
 
 const STAGE_MAP: Record<string, string> = { core: "CORE", tank: "TANK", assembly: "ASSEMBLY" }
@@ -31,36 +31,46 @@ export default async function ProcessPage({
   const tomorrow = new Date(today)
   tomorrow.setDate(tomorrow.getDate() + 1)
 
-  const schedules = await prisma.processSchedule.findMany({
-    where: {
-      stage: dbStage,
-      status: { in: ["PENDING", "IN_PROGRESS"] },
-      plannedStart: { lte: tomorrow },
-      plannedEnd: { gte: today },
-    },
-    include: { order: { include: { model: true } } },
-    orderBy: [{ order: { isUrgent: "desc" } }, { plannedStart: "asc" }],
-  })
+  const schedules = processSchedules
+    .filter(
+      (s) =>
+        s.stage === dbStage &&
+        (s.status === "PENDING" || s.status === "IN_PROGRESS") &&
+        s.plannedStart <= tomorrow &&
+        s.plannedEnd >= today
+    )
+    .map((s) => {
+      const order = orders.find((o) => o.id === s.orderId)
+      const model = order ? productModels.find((m) => m.id === order.modelId) : null
+      return { s, order, model }
+    })
+    .filter((x) => x.order && x.model)
+    .sort((a, b) => {
+      // Urgent first, then by plannedStart
+      if (a.order!.isUrgent !== b.order!.isUrgent) return a.order!.isUrgent ? -1 : 1
+      return a.s.plannedStart.getTime() - b.s.plannedStart.getTime()
+    })
 
-  const tasks = schedules.map((s) => ({
+  const tasks = schedules.map(({ s, order, model }) => ({
     id: s.id,
-    orderNo: s.order.orderNo,
-    modelCode: s.order.model.code,
-    modelName: s.order.model.name,
-    quantity: s.order.quantity,
+    orderNo: order!.orderNo,
+    modelCode: model!.code,
+    modelName: model!.name,
+    quantity: order!.quantity,
     plannedStart: s.plannedStart.toISOString(),
     plannedEnd: s.plannedEnd.toISOString(),
     status: s.status,
-    isUrgent: s.order.isUrgent,
+    isUrgent: order!.isUrgent,
   }))
 
-  const completedToday = await prisma.processSchedule.count({
-    where: {
-      stage: dbStage,
-      status: "COMPLETED",
-      actualEnd: { gte: today, lt: tomorrow },
-    },
-  })
+  const completedToday = processSchedules.filter(
+    (s) =>
+      s.stage === dbStage &&
+      s.status === "COMPLETED" &&
+      s.actualEnd != null &&
+      s.actualEnd >= today &&
+      s.actualEnd < tomorrow
+  ).length
 
   const dateStr = today.toLocaleDateString("ko-KR", {
     year: "numeric", month: "long", day: "numeric", weekday: "long",

@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
-import { prisma } from "@/lib/prisma"
+import { orders, processSchedules, productModels } from "@/lib/dummy-data"
 import { KpiCard } from "@/components/dashboard/KpiCard"
 import { LoadChart } from "@/components/dashboard/LoadChart"
 import { OrderFeed } from "@/components/dashboard/OrderFeed"
@@ -25,25 +25,23 @@ export default async function DashboardPage() {
   const now = new Date()
   now.setHours(0, 0, 0, 0)
 
-  const [totalOrders, urgentOrders, delayedOrders, completedOrders, recentOrders, schedules] =
-    await Promise.all([
-      prisma.order.count(),
-      prisma.order.count({ where: { isUrgent: true, status: { not: "COMPLETED" } } }),
-      prisma.order.count({ where: { dueDate: { lt: now }, status: { not: "COMPLETED" } } }),
-      prisma.order.count({ where: { status: "COMPLETED" } }),
-      prisma.order.findMany({
-        take: 10,
-        include: { model: true },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.processSchedule.findMany({
-        where: {
-          status: { not: "COMPLETED" },
-          plannedStart: { lte: addBusinessDays(now, 14) },
-          plannedEnd: { gte: now },
-        },
-      }),
-    ])
+  const totalOrders = orders.length
+  const urgentOrders = orders.filter((o) => o.isUrgent && o.status !== "COMPLETED").length
+  const delayedOrders = orders.filter((o) => o.dueDate < now && o.status !== "COMPLETED").length
+  const completedOrders = orders.filter((o) => o.status === "COMPLETED").length
+
+  const recentOrders = [...orders]
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+    .slice(0, 10)
+    .map((o) => ({
+      ...o,
+      model: productModels.find((m) => m.id === o.modelId) ?? { id: "", code: "N/A", name: "", category: "", assemblyHours: 0 },
+    }))
+
+  const deadline = addBusinessDays(now, 14)
+  const schedules = processSchedules.filter(
+    (s) => s.status !== "COMPLETED" && s.plannedStart <= deadline && s.plannedEnd >= now
+  )
 
   // 일별 부하 계산 (14 영업일)
   const loadData = Array.from({ length: 14 }, (_, i) => {
