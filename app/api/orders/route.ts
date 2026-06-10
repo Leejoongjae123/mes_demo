@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
 import { orders, productModels, processSchedules, generateId } from "@/lib/dummy-data"
 import { scheduleBackward } from "@/lib/scheduler/backward"
 import { scheduleForward } from "@/lib/scheduler/forward"
 import { findConflicts } from "@/lib/scheduler/conflict"
 
 export async function GET() {
-  const session = await auth()
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-
   const result = orders
     .map((o) => ({
       ...o,
@@ -21,14 +17,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await auth()
-  const role = (session?.user as { role?: string })?.role
-  if (!session || role !== "MANAGER") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
-
   const body = await req.json()
-  const { modelId, quantity, dueDate, isUrgent } = body
+  const { modelId, quantity, dueDate, isUrgent, bufferDays, shiftHoursPerDay, earliestStart } = body
 
   const model = productModels.find((m) => m.id === modelId)
   if (!model) return NextResponse.json({ error: "Model not found" }, { status: 404 })
@@ -40,9 +30,14 @@ export async function POST(req: NextRequest) {
     modelAssemblyHours: model.assemblyHours,
     dueDate: new Date(dueDate),
     isUrgent: Boolean(isUrgent),
+    bufferDays: typeof bufferDays === "number" ? bufferDays : 0,
+    shiftHoursPerDay: typeof shiftHoursPerDay === "number" ? shiftHoursPerDay : 8,
+    earliestStart: earliestStart ? new Date(earliestStart) : undefined,
   }
 
-  const slots = isUrgent ? scheduleForward(input) : scheduleBackward(input)
+  const slots = isUrgent
+    ? scheduleForward({ ...input, startDate: input.earliestStart })
+    : scheduleBackward(input)
   const conflicts = await findConflicts(slots)
 
   if (conflicts.length > 0) {

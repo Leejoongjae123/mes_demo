@@ -1,5 +1,3 @@
-import { auth } from "@/lib/auth"
-import { redirect } from "next/navigation"
 import { orders, processSchedules, productModels } from "@/lib/dummy-data"
 import { KpiCard } from "@/components/dashboard/KpiCard"
 import { LoadChart } from "@/components/dashboard/LoadChart"
@@ -7,21 +5,6 @@ import { OrderFeed } from "@/components/dashboard/OrderFeed"
 import { addBusinessDays } from "@/lib/scheduler/businessDays"
 
 export default async function DashboardPage() {
-  const session = await auth()
-  if (!session) redirect("/login")
-
-  const role = (session.user as { role?: string })?.role
-
-  // 현장작업자는 공정뷰로 리다이렉트
-  const stageMap: Record<string, string> = {
-    WORKER_CORE: "core",
-    WORKER_TANK: "tank",
-    WORKER_ASM: "assembly",
-  }
-  if (role && stageMap[role]) {
-    redirect(`/process/${stageMap[role]}`)
-  }
-
   const now = new Date()
   now.setHours(0, 0, 0, 0)
 

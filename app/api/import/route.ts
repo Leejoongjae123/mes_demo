@@ -1,16 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
-import { auth } from "@/lib/auth"
 import { orders, productModels, bomItems, processSchedules, generateId } from "@/lib/dummy-data"
 import { parseOrdersExcel, parseBomExcel, parseModelsExcel } from "@/lib/excel/import"
 import { scheduleBackward } from "@/lib/scheduler/backward"
 
 export async function POST(req: NextRequest) {
-  const session = await auth()
-  const role = (session?.user as { role?: string })?.role
-  if (!session || role !== "MANAGER") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
-
   const formData = await req.formData()
   const type = formData.get("type") as string
   const file = formData.get("file") as File

@@ -1,14 +1,7 @@
-import { auth } from "@/lib/auth"
-import { redirect } from "next/navigation"
 import { productModels, bomItems } from "@/lib/dummy-data"
 import { BomClient } from "./BomClient"
 
 export default async function BomPage() {
-  const session = await auth()
-  if (!session) redirect("/login")
-  const role = (session.user as { role?: string })?.role
-  if (role !== "MANAGER") redirect("/dashboard")
-
   const models = [...productModels].sort((a, b) => a.code.localeCompare(b.code))
   const items = bomItems
     .map((b) => {

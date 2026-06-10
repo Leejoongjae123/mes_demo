@@ -1,30 +1,17 @@
-import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { processSchedules, orders, productModels } from "@/lib/dummy-data"
 import { TodayTaskList } from "@/components/process/TodayTaskList"
 
 const STAGE_MAP: Record<string, string> = { core: "CORE", tank: "TANK", assembly: "ASSEMBLY" }
 const STAGE_LABELS: Record<string, string> = { core: "코어", tank: "탱크", assembly: "조립" }
-const ROLE_STAGE_MAP: Record<string, string> = {
-  WORKER_CORE: "core", WORKER_TANK: "tank", WORKER_ASM: "assembly",
-}
-
 export default async function ProcessPage({
   params,
 }: {
   params: Promise<{ stage: string }>
 }) {
-  const session = await auth()
-  if (!session) redirect("/login")
-
   const { stage } = await params
   const dbStage = STAGE_MAP[stage]
   if (!dbStage) redirect("/dashboard")
-
-  const role = (session.user as { role?: string })?.role ?? ""
-  if (role.startsWith("WORKER_") && ROLE_STAGE_MAP[role] !== stage) {
-    redirect(`/process/${ROLE_STAGE_MAP[role]}`)
-  }
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)

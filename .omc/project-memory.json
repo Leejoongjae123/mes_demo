@@ -99,9 +99,15 @@
   "hotPaths": [
     {
       "path": "",
-      "accessCount": 20,
-      "lastAccessed": 1781061619883,
+      "accessCount": 22,
+      "lastAccessed": 1781061995906,
       "type": "directory"
+    },
+    {
+      "path": "components\\ui\\Sidebar.tsx",
+      "accessCount": 16,
+      "lastAccessed": 1781062088890,
+      "type": "file"
     },
     {
       "path": "lib\\prisma.ts",
@@ -116,9 +122,9 @@
       "type": "file"
     },
     {
-      "path": "components\\ui\\Sidebar.tsx",
-      "accessCount": 10,
-      "lastAccessed": 1781050046219,
+      "path": "app\\api\\orders\\route.ts",
+      "accessCount": 11,
+      "lastAccessed": 1781062260686,
       "type": "file"
     },
     {
@@ -129,14 +135,38 @@
     },
     {
       "path": "app\\layout.tsx",
+      "accessCount": 10,
+      "lastAccessed": 1781062011664,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\orders\\[id]\\route.ts",
+      "accessCount": 9,
+      "lastAccessed": 1781062124837,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\schedules\\[id]\\route.ts",
       "accessCount": 8,
-      "lastAccessed": 1781050040213,
+      "lastAccessed": 1781062132772,
       "type": "file"
     },
     {
       "path": "components\\schedule\\StatusBadge.tsx",
       "accessCount": 7,
       "lastAccessed": 1781017532196,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\schedules\\route.ts",
+      "accessCount": 7,
+      "lastAccessed": 1781062129002,
+      "type": "file"
+    },
+    {
+      "path": "app\\api\\models\\route.ts",
+      "accessCount": 7,
+      "lastAccessed": 1781062135605,
       "type": "file"
     },
     {
@@ -170,6 +200,12 @@
       "type": "file"
     },
     {
+      "path": "app\\api\\seed\\route.ts",
+      "accessCount": 6,
+      "lastAccessed": 1781062110451,
+      "type": "file"
+    },
+    {
       "path": "docs\\superpowers\\specs\\2026-06-09-mes-scheduling-design.md",
       "accessCount": 5,
       "lastAccessed": 1781009781643,
@@ -188,51 +224,39 @@
       "type": "file"
     },
     {
-      "path": "app\\api\\orders\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061304057,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\orders\\[id]\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061311281,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\schedules\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061313887,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\schedules\\[id]\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061324968,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\models\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061328585,
-      "type": "file"
-    },
-    {
-      "path": "app\\api\\seed\\route.ts",
-      "accessCount": 4,
-      "lastAccessed": 1781061421158,
-      "type": "file"
-    },
-    {
       "path": "__tests__\\scheduler\\conflict.test.ts",
       "accessCount": 4,
       "lastAccessed": 1781061470495,
       "type": "file"
     },
     {
+      "path": "lib\\scheduler\\types.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781062222829,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\backward.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781062232454,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\forward.ts",
+      "accessCount": 4,
+      "lastAccessed": 1781062242929,
+      "type": "file"
+    },
+    {
       "path": "components\\gantt\\GanttHeader.tsx",
       "accessCount": 3,
       "lastAccessed": 1781017503230,
+      "type": "file"
+    },
+    {
+      "path": "lib\\scheduler\\businessDays.ts",
+      "accessCount": 3,
+      "lastAccessed": 1781061953237,
       "type": "file"
     },
     {
@@ -275,30 +299,6 @@
       "path": "components\\ui\\RoleGuard.tsx",
       "accessCount": 2,
       "lastAccessed": 1781015570079,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\types.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781061232834,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\backward.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781061233342,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\forward.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781061234265,
-      "type": "file"
-    },
-    {
-      "path": "lib\\scheduler\\businessDays.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781061241391,
       "type": "file"
     },
     {

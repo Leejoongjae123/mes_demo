@@ -1,5 +1,3 @@
-import { auth } from "@/lib/auth"
-import { redirect } from "next/navigation"
 import { orders as allOrders, processSchedules, productModels } from "@/lib/dummy-data"
 import { GanttChart } from "@/components/gantt/GanttChart"
 import { KpiCheckPanel } from "@/components/kpi/KpiCheckPanel"
@@ -8,11 +6,6 @@ import Link from "next/link"
 import { Button } from "@heroui/react"
 
 export default async function SchedulePage() {
-  const session = await auth()
-  if (!session) redirect("/login")
-  const role = (session.user as { role?: string })?.role
-  if (role !== "MANAGER") redirect("/dashboard")
-
   const orders = [...allOrders]
     .sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime())
     .map((o) => ({

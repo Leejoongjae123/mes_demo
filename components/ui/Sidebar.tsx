@@ -2,8 +2,7 @@
 import React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useSession, signOut } from "next-auth/react"
-import { Avatar, Button, Chip } from "@heroui/react"
+import { Avatar } from "@heroui/react"
 
 // ── Icons ────────────────────────────────────────────────────────────────────
 function IcGrid() {
@@ -83,7 +82,6 @@ function IcUpload() {
 type NavItem = {
   href: string
   label: string
-  roles: string[]
   Icon: () => React.ReactElement
 }
 
@@ -91,43 +89,33 @@ const NAV_SECTIONS: { label: string; items: NavItem[] }[] = [
   {
     label: "OVERVIEW",
     items: [
-      { href: "/dashboard",        label: "대시보드",      roles: ["MANAGER", "EXECUTIVE"], Icon: IcGrid },
-      { href: "/schedule",         label: "생산계획",      roles: ["MANAGER"],              Icon: IcCalendar },
+      { href: "/dashboard",        label: "대시보드",      Icon: IcGrid },
+      { href: "/schedule",         label: "생산계획",      Icon: IcCalendar },
     ],
   },
   {
     label: "PROCESS",
     items: [
-      { href: "/process/core",     label: "코어 공정",     roles: ["MANAGER", "WORKER_CORE"], Icon: IcSettings },
-      { href: "/process/tank",     label: "탱크 공정",     roles: ["MANAGER", "WORKER_TANK"], Icon: IcLayers },
-      { href: "/process/assembly", label: "조립 공정",     roles: ["MANAGER", "WORKER_ASM"],  Icon: IcBox },
+      { href: "/process/core",     label: "코어 공정",     Icon: IcSettings },
+      { href: "/process/tank",     label: "탱크 공정",     Icon: IcLayers },
+      { href: "/process/assembly", label: "조립 공정",     Icon: IcBox },
     ],
   },
   {
     label: "MASTER",
     items: [
-      { href: "/master/models",    label: "모델 기준정보", roles: ["MANAGER"], Icon: IcDatabase },
-      { href: "/master/bom",       label: "BOM 관리",      roles: ["MANAGER"], Icon: IcList },
-      { href: "/import",           label: "엑셀 연동",     roles: ["MANAGER"], Icon: IcUpload },
+      { href: "/master/models",    label: "모델 기준정보", Icon: IcDatabase },
+      { href: "/master/bom",       label: "BOM 관리",      Icon: IcList },
+      { href: "/import",           label: "엑셀 연동",     Icon: IcUpload },
     ],
   },
 ]
 
-const ROLE_LABELS: Record<string, string> = {
-  MANAGER:     "생산관리자",
-  EXECUTIVE:   "경영진",
-  WORKER_CORE: "코어 작업자",
-  WORKER_TANK: "탱크 작업자",
-  WORKER_ASM:  "조립 작업자",
-}
-
 // ── Component ─────────────────────────────────────────────────────────────────
 export function Sidebar() {
   const pathname = usePathname()
-  const { data: session } = useSession()
-  const role = (session?.user as { role?: string })?.role ?? ""
-  const userName = session?.user?.name ?? "User"
-  const initials = userName.slice(0, 1).toUpperCase()
+  const userName = "관리자"
+  const initials = "관"
 
   return (
     <aside
@@ -183,8 +171,6 @@ export function Sidebar() {
       {/* Navigation */}
       <nav style={{ flex: 1, padding: "10px 0 8px", overflowY: "auto" }}>
         {NAV_SECTIONS.map((section) => {
-          const visible = section.items.filter((item) => item.roles.includes(role))
-          if (visible.length === 0) return null
           return (
             <div key={section.label} style={{ marginBottom: 6 }}>
               <div
@@ -199,7 +185,7 @@ export function Sidebar() {
               >
                 {section.label}
               </div>
-              {visible.map((item) => {
+              {section.items.map((item) => {
                 const isActive = pathname === item.href || pathname.startsWith(item.href + "/")
                 return (
                   <Link
@@ -288,33 +274,10 @@ export function Sidebar() {
               {userName}
             </div>
             <div style={{ fontSize: 10, color: "#475569", marginTop: 1 }}>
-              {ROLE_LABELS[role] ?? role}
+              생산관리자
             </div>
           </div>
         </div>
-        <button
-          onClick={() => signOut({ callbackUrl: "/login" })}
-          title="로그아웃"
-          style={{
-            background: "none", border: "none", cursor: "pointer",
-            color: "#475569", padding: "5px 6px", borderRadius: 6,
-            display: "flex", alignItems: "center",
-            flexShrink: 0, transition: "color 0.15s, background 0.15s",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "#F87171"
-            ;(e.currentTarget as HTMLElement).style.background = "rgba(248,113,113,0.1)"
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "#475569"
-            ;(e.currentTarget as HTMLElement).style.background = "none"
-          }}
-        >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden>
-            <path d="M6 14H3a1.5 1.5 0 01-1.5-1.5v-9A1.5 1.5 0 013 2h3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-            <path d="M11 11.5l3-3.5-3-3.5M14 8H6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </button>
       </div>
     </aside>
   )
