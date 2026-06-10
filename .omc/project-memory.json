@@ -99,8 +99,8 @@
   "hotPaths": [
     {
       "path": "",
-      "accessCount": 22,
-      "lastAccessed": 1781061995906,
+      "accessCount": 24,
+      "lastAccessed": 1781066232449,
       "type": "directory"
     },
     {
@@ -170,6 +170,12 @@
       "type": "file"
     },
     {
+      "path": "lib\\auth.ts",
+      "accessCount": 7,
+      "lastAccessed": 1781066236918,
+      "type": "file"
+    },
+    {
       "path": "app\\(auth)\\login\\page.tsx",
       "accessCount": 6,
       "lastAccessed": 1781016523216,
@@ -191,12 +197,6 @@
       "path": "lib\\seed-runner.ts",
       "accessCount": 6,
       "lastAccessed": 1781061228322,
-      "type": "file"
-    },
-    {
-      "path": "lib\\auth.ts",
-      "accessCount": 6,
-      "lastAccessed": 1781061290111,
       "type": "file"
     },
     {
@@ -260,6 +260,12 @@
       "type": "file"
     },
     {
+      "path": "middleware.ts",
+      "accessCount": 3,
+      "lastAccessed": 1781066252784,
+      "type": "file"
+    },
+    {
       "path": "CLAUDE.md",
       "accessCount": 2,
       "lastAccessed": 1781007978925,
@@ -281,12 +287,6 @@
       "path": "components\\schedule\\ConflictAlert.tsx",
       "accessCount": 2,
       "lastAccessed": 1781013864117,
-      "type": "file"
-    },
-    {
-      "path": "middleware.ts",
-      "accessCount": 2,
-      "lastAccessed": 1781014733926,
       "type": "file"
     },
     {
