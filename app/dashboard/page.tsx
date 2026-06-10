@@ -65,15 +65,36 @@ export default async function DashboardPage() {
     createdAt: o.createdAt.toISOString(),
   }))
 
-  return (
-    <div className="p-6 space-y-6">
-      <h1 className="text-xl font-bold text-gray-900">대시보드</h1>
+  const today = new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" })
 
-      <div className="grid grid-cols-4 gap-4">
-        <KpiCard label="전체 주문" value={totalOrders} sub="건" accent="blue" />
+  return (
+    <div style={{ padding: "28px 32px", display: "flex", flexDirection: "column", gap: 22 }}>
+      {/* Page header */}
+      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.04em", lineHeight: 1.2 }}>
+            대시보드
+          </h1>
+          <p style={{ fontSize: 12, color: "var(--text-4)", marginTop: 4 }}>{today}</p>
+        </div>
+        <div style={{
+          padding: "6px 12px",
+          background: "linear-gradient(135deg, #F0FDF4, #DCFCE7)",
+          border: "1px solid rgba(34,197,94,0.2)",
+          borderRadius: 20,
+          display: "flex", alignItems: "center", gap: 6,
+        }}>
+          <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#10B981", boxShadow: "0 0 6px rgba(16,185,129,0.6)" }} />
+          <span style={{ fontSize: 11, fontWeight: 600, color: "#15803D" }}>시스템 정상</span>
+        </div>
+      </div>
+
+      {/* KPI grid */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 }}>
+        <KpiCard label="전체 주문" value={totalOrders} sub="누적 등록" accent="blue" />
         <KpiCard label="긴급 주문" value={urgentOrders} sub="진행 중" accent="orange" />
-        <KpiCard label="납기 위험" value={delayedOrders} sub="건" accent="red" />
-        <KpiCard label="완료" value={completedOrders} sub="건" accent="green" />
+        <KpiCard label="납기 위험" value={delayedOrders} sub="지연 발생" accent="red" />
+        <KpiCard label="완료" value={completedOrders} sub="처리 완료" accent="green" />
       </div>
 
       <LoadChart data={loadData} />

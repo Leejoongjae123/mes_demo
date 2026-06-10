@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"python3 << 'EOF'\\nimport json\\n\\nwith open(r\\\"C:\\\\Users\\\\Jay\\\\.claude\\\\projects\\\\D--000-FrontEnd-293-mes-strategy\\\\2c5b83a3-a7a4-4159-80c0-b8b958c8b8eb\\\\tool-results\\\\bypvo4l7u.txt\\\") as f...",
+  "error": "Exit code 1\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 4, in <module>\r\n  File \"C:\\Users\\Jay\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\json\\__init__.py\", line 293, in load\r\n    return loads(fp.read(),\r\n                 ^^^^^^^^^\r\nUnicodeDecodeError: 'cp949' codec can't decode byte 0xe2 in position 32525: illegal multibyte sequence",
+  "timestamp": "2026-06-09T14:44:07.416Z",
+  "retry_count": 1
+}

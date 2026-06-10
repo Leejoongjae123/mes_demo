@@ -1,6 +1,9 @@
 import { PrismaClient } from "../app/generated/prisma/client"
+import { PrismaLibSql } from "@prisma/adapter-libsql"
 
-const prisma = new PrismaClient()
+const url = process.env.DATABASE_URL ?? "file:./dev.db"
+const adapter = new PrismaLibSql({ url: url.startsWith("file:") ? url : `file:${url}` })
+const prisma = new PrismaClient({ adapter })
 
 const MODELS = [
   { code: "HE-200", name: "열교환기 HE-200", category: "HE", assemblyHours: 4 },

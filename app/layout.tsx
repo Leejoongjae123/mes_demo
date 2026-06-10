@@ -15,9 +15,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="ko">
       <body>
         <SessionProvider session={session}>
-          <div className="flex">
+          <div style={{ display: "flex", minHeight: "100vh" }}>
             {session && <Sidebar />}
-            <main className="flex-1 bg-gray-50 min-h-screen">{children}</main>
+            <main style={{ flex: 1, minWidth: 0, background: "var(--bg)" }}>
+              {children}
+            </main>
           </div>
         </SessionProvider>
       </body>

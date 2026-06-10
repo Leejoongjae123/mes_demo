@@ -15,7 +15,7 @@ export default async function ModelsPage() {
   })
 
   return (
-    <div className="p-6">
+    <div style={{ padding: "28px 32px" }}>
       <ModelsClient models={models} />
     </div>
   )

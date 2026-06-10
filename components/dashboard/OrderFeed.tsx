@@ -1,5 +1,7 @@
-import { StatusBadge } from "@/components/schedule/StatusBadge"
+"use client"
+import { Table, Chip } from "@heroui/react"
 import Link from "next/link"
+import { StatusBadge } from "@/components/schedule/StatusBadge"
 
 interface Order {
   id: string
@@ -11,28 +13,94 @@ interface Order {
 }
 
 export function OrderFeed({ orders }: { orders: Order[] }) {
+  const rows = orders.slice(0, 10)
+
   return (
-    <div className="bg-white rounded-lg border overflow-hidden">
-      <div className="px-4 py-3 bg-gray-50 border-b font-semibold text-sm">최근 주문 현황</div>
-      <ul className="divide-y">
-        {orders.slice(0, 10).map((o) => (
-          <li key={o.id} className="px-4 py-2.5 flex items-center justify-between hover:bg-gray-50">
-            <div className="flex items-center gap-2 text-sm">
-              {o.isUrgent && <span className="text-orange-500 text-xs">⚡</span>}
-              <Link href={`/schedule/${o.id}`} className="font-mono text-xs hover:underline text-blue-600">
-                {o.orderNo}
-              </Link>
-              <span className="text-gray-500 text-xs">{o.model.code}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-gray-400">
-                {new Date(o.dueDate).toLocaleDateString("ko-KR", { month: "short", day: "numeric" })}
-              </span>
-              <StatusBadge status={o.status} />
-            </div>
-          </li>
-        ))}
-      </ul>
+    <div style={{
+      background: "white",
+      border: "1px solid var(--border)",
+      borderRadius: "var(--radius-lg)",
+      overflow: "hidden",
+      boxShadow: "var(--shadow-sm)",
+    }}>
+      {/* Header */}
+      <div style={{
+        padding: "14px 20px",
+        borderBottom: "1px solid var(--border)",
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        background: "linear-gradient(to right, #FAFBFC, white)",
+      }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <div style={{
+            width: 28, height: 28, borderRadius: 7,
+            background: "linear-gradient(135deg, #EFF6FF, #DBEAFE)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+              <path d="M2 4h12M2 8h8M2 12h5" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round"/>
+            </svg>
+          </div>
+          <span style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)" }}>최근 주문 현황</span>
+        </div>
+        <Chip color="default" className="text-xs">
+          {orders.length}건
+        </Chip>
+      </div>
+
+      {/* Table */}
+      <Table>
+        <Table.ScrollContainer>
+          <Table.Content aria-label="최근 주문 목록">
+            <Table.Header>
+              <Table.Column isRowHeader>주문번호</Table.Column>
+              <Table.Column>모델</Table.Column>
+              <Table.Column>납기일</Table.Column>
+              <Table.Column>상태</Table.Column>
+            </Table.Header>
+            <Table.Body>
+              {rows.map((o) => (
+                <Table.Row key={o.id}>
+                  <Table.Cell>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      {o.isUrgent && (
+                        <Chip color="warning" className="text-xs font-bold px-1.5 py-0 h-auto">
+                          긴급
+                        </Chip>
+                      )}
+                      <Link
+                        href={`/schedule/${o.id}`}
+                        style={{
+                          fontFamily: "monospace",
+                          fontSize: 12, fontWeight: 600,
+                          color: "var(--primary)",
+                          textDecoration: "none",
+                        }}
+                        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.textDecoration = "underline" }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.textDecoration = "none" }}
+                      >
+                        {o.orderNo}
+                      </Link>
+                    </div>
+                  </Table.Cell>
+                  <Table.Cell>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "monospace" }}>
+                      {o.model.code}
+                    </span>
+                  </Table.Cell>
+                  <Table.Cell>
+                    <span style={{ fontSize: 12, color: "var(--text-3)" }}>
+                      {new Date(o.dueDate).toLocaleDateString("ko-KR", { month: "short", day: "numeric" })}
+                    </span>
+                  </Table.Cell>
+                  <Table.Cell>
+                    <StatusBadge status={o.status} />
+                  </Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table.Content>
+        </Table.ScrollContainer>
+      </Table>
     </div>
   )
 }

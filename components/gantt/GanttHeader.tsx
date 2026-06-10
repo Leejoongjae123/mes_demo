@@ -25,12 +25,19 @@ export function GanttHeader({ startDate, totalDays }: Props) {
         return (
           <div
             key={i}
-            className={`text-center text-xs py-1 border-r border-gray-200 ${
-              isToday ? "bg-blue-50 font-bold text-blue-700" : "text-gray-500"
-            }`}
+            style={{
+              textAlign: "center",
+              padding: "4px 2px",
+              borderRight: "1px solid var(--border)",
+              background: isToday ? "var(--primary-light)" : "transparent",
+              fontSize: 10,
+              color: isToday ? "var(--primary)" : "var(--text-4)",
+              fontWeight: isToday ? 700 : 400,
+              lineHeight: 1.3,
+            }}
           >
             <div>{`${d.getMonth() + 1}/${d.getDate()}`}</div>
-            <div className="text-gray-400">{DOW_KO[d.getDay()]}</div>
+            <div style={{ opacity: 0.7 }}>{DOW_KO[d.getDay()]}</div>
           </div>
         )
       })}

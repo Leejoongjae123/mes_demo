@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { Table, Chip, Button } from "@heroui/react"
 
 interface Model { id: string; code: string }
 interface BomItem {
@@ -9,6 +10,26 @@ interface BomItem {
   partName: string
   quantity: number
   model: { code: string }
+}
+
+const inputStyle: React.CSSProperties = {
+  border: "1px solid var(--border)",
+  borderRadius: 8,
+  padding: "8px 12px",
+  fontSize: 13,
+  color: "var(--text-1)",
+  background: "white",
+  outline: "none",
+  transition: "border-color 0.15s, box-shadow 0.15s",
+}
+
+function focusInput(e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) {
+  e.currentTarget.style.borderColor = "var(--primary)"
+  e.currentTarget.style.boxShadow = "0 0 0 3px var(--primary-light)"
+}
+function blurInput(e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) {
+  e.currentTarget.style.borderColor = "var(--border)"
+  e.currentTarget.style.boxShadow = "none"
 }
 
 export function BomClient({ models, initialItems }: { models: Model[]; initialItems: BomItem[] }) {
@@ -38,97 +59,167 @@ export function BomClient({ models, initialItems }: { models: Model[]; initialIt
 
   return (
     <>
-      <div className="flex items-center justify-between mb-5">
-        <h1 className="text-xl font-bold">BOM 관리 ({items.length}건)</h1>
+      {/* Header */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.04em" }}>
+            BOM 관리
+          </h1>
+          <p style={{ fontSize: 12, color: "var(--text-4)", marginTop: 3 }}>총 {items.length}건 등록</p>
+        </div>
         <select
           value={filterModel}
           onChange={(e) => setFilterModel(e.target.value)}
-          className="border rounded px-3 py-1.5 text-sm"
+          style={{ ...inputStyle, fontSize: 13 }}
+          onFocus={focusInput}
+          onBlur={blurInput}
         >
           <option value="">전체 모델</option>
           {models.map((m) => <option key={m.id} value={m.id}>{m.code}</option>)}
         </select>
       </div>
 
-      <form onSubmit={handleAdd} className="bg-white border rounded-lg p-4 mb-4 flex gap-3 items-end flex-wrap">
+      {/* Add form */}
+      <form onSubmit={handleAdd} style={{
+        background: "white",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius-lg)",
+        padding: "16px 18px",
+        marginBottom: 16,
+        display: "flex", gap: 12, alignItems: "flex-end", flexWrap: "wrap",
+        boxShadow: "var(--shadow-sm)",
+      }}>
         <div>
-          <label className="block text-xs font-medium mb-1">모델</label>
+          <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "var(--text-4)", marginBottom: 5, letterSpacing: "0.02em" }}>
+            모델
+          </label>
           <select
             value={newItem.modelId}
             onChange={(e) => setNewItem({ ...newItem, modelId: e.target.value })}
-            className="border rounded px-2 py-1.5 text-sm w-32"
+            style={{ ...inputStyle, width: 120 }}
             required
+            onFocus={focusInput}
+            onBlur={blurInput}
           >
             <option value="">선택</option>
             {models.map((m) => <option key={m.id} value={m.id}>{m.code}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium mb-1">부품코드</label>
+          <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "var(--text-4)", marginBottom: 5 }}>부품코드</label>
           <input
             value={newItem.partCode}
             onChange={(e) => setNewItem({ ...newItem, partCode: e.target.value })}
-            className="border rounded px-2 py-1.5 text-sm w-28"
+            style={{ ...inputStyle, width: 110 }}
             placeholder="HE-P001"
             required
+            onFocus={focusInput}
+            onBlur={blurInput}
           />
         </div>
-        <div className="flex-1 min-w-40">
-          <label className="block text-xs font-medium mb-1">부품명</label>
+        <div style={{ flex: 1, minWidth: 160 }}>
+          <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "var(--text-4)", marginBottom: 5 }}>부품명</label>
           <input
             value={newItem.partName}
             onChange={(e) => setNewItem({ ...newItem, partName: e.target.value })}
-            className="border rounded px-2 py-1.5 text-sm w-full"
+            style={{ ...inputStyle, width: "100%" }}
             required
+            onFocus={focusInput}
+            onBlur={blurInput}
           />
         </div>
         <div>
-          <label className="block text-xs font-medium mb-1">수량</label>
+          <label style={{ display: "block", fontSize: 11, fontWeight: 600, color: "var(--text-4)", marginBottom: 5 }}>수량</label>
           <input
             type="number"
             min={0.1}
             step={0.1}
             value={newItem.quantity}
             onChange={(e) => setNewItem({ ...newItem, quantity: Number(e.target.value) })}
-            className="border rounded px-2 py-1.5 text-sm w-20"
+            style={{ ...inputStyle, width: 80 }}
             required
+            onFocus={focusInput}
+            onBlur={blurInput}
           />
         </div>
-        <button type="submit" className="bg-blue-600 text-white px-4 py-1.5 rounded text-sm hover:bg-blue-700">
+        <Button
+          type="submit"
+          style={{
+            background: "linear-gradient(135deg, #2563EB, #1D4ED8)",
+            color: "white", border: "none",
+            padding: "8px 18px", borderRadius: 8,
+            fontSize: 13, fontWeight: 600, cursor: "pointer",
+            boxShadow: "0 4px 12px rgba(37,99,235,0.3)",
+            display: "flex", alignItems: "center", gap: 5,
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v12M2 8h12" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+          </svg>
           추가
-        </button>
+        </Button>
       </form>
 
-      <div className="bg-white border rounded-lg overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-3 py-2 text-left font-medium text-gray-600">모델</th>
-              <th className="px-3 py-2 text-left font-medium text-gray-600">부품코드</th>
-              <th className="px-3 py-2 text-left font-medium text-gray-600">부품명</th>
-              <th className="px-3 py-2 text-center font-medium text-gray-600">수량</th>
-              <th className="px-3 py-2" />
-            </tr>
-          </thead>
-          <tbody>
-            {filtered.map((item) => (
-              <tr key={item.id} className="border-b hover:bg-gray-50">
-                <td className="px-3 py-1.5 font-mono text-xs text-blue-700">{item.model.code}</td>
-                <td className="px-3 py-1.5 font-mono text-xs">{item.partCode}</td>
-                <td className="px-3 py-1.5">{item.partName}</td>
-                <td className="px-3 py-1.5 text-center">{item.quantity}</td>
-                <td className="px-3 py-1.5 text-right">
-                  <button
-                    onClick={() => handleDelete(item.id)}
-                    className="text-xs text-red-500 hover:underline"
-                  >
-                    삭제
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {/* Table */}
+      <div style={{
+        background: "white",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius-lg)",
+        overflow: "hidden",
+        boxShadow: "var(--shadow-sm)",
+      }}>
+        <Table>
+          <Table.ScrollContainer>
+            <Table.Content aria-label="BOM 목록">
+              <Table.Header>
+                <Table.Column isRowHeader>모델</Table.Column>
+                <Table.Column>부품코드</Table.Column>
+                <Table.Column>부품명</Table.Column>
+                <Table.Column>수량</Table.Column>
+                <Table.Column> </Table.Column>
+              </Table.Header>
+              <Table.Body>
+                {filtered.map((item) => (
+                  <Table.Row key={item.id}>
+                    <Table.Cell>
+                      <Chip color="accent" className="text-xs font-mono font-bold px-2 py-0 h-auto">
+                        {item.model.code}
+                      </Chip>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{ fontFamily: "monospace", fontSize: 12, color: "var(--text-2)", fontWeight: 600 }}>
+                        {item.partCode}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{ fontSize: 13, color: "var(--text-1)" }}>{item.partName}</span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{ fontSize: 12, fontFamily: "monospace", color: "var(--text-2)" }}>
+                        {item.quantity}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <button
+                        onClick={() => handleDelete(item.id)}
+                        style={{
+                          fontSize: 12, color: "var(--red)", fontWeight: 500,
+                          background: "var(--red-bg)", border: "none",
+                          padding: "3px 10px", borderRadius: 6, cursor: "pointer",
+                          transition: "opacity 0.15s",
+                        }}
+                        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.7" }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1" }}
+                      >
+                        삭제
+                      </button>
+                    </Table.Cell>
+                  </Table.Row>
+                ))}
+              </Table.Body>
+            </Table.Content>
+          </Table.ScrollContainer>
+        </Table>
       </div>
     </>
   )

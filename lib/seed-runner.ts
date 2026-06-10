@@ -1,7 +1,4 @@
-import { PrismaClient } from "@/app/generated/prisma/client"
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const prisma = new (PrismaClient as any)() as PrismaClient
+import { prisma } from "@/lib/prisma"
 
 const MODELS = [
   { code: "HE-200", name: "열교환기 HE-200", category: "HE", assemblyHours: 4 },

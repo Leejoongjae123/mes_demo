@@ -1,5 +1,6 @@
 "use client"
 import { useState } from "react"
+import { Table, Chip, Button } from "@heroui/react"
 import { ModelForm } from "@/components/master/ModelForm"
 
 interface Model {
@@ -17,52 +18,110 @@ export function ModelsClient({ models }: { models: Model[] }) {
 
   return (
     <>
-      <div className="flex items-center justify-between mb-5">
-        <h1 className="text-xl font-bold">모델 기준정보 ({models.length}종)</h1>
-        <button
-          onClick={() => { setEditTarget(undefined); setShowForm(true) }}
-          className="bg-blue-600 text-white px-4 py-2 rounded text-sm hover:bg-blue-700"
+      {/* Header */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 22 }}>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 800, color: "var(--text-1)", letterSpacing: "-0.04em" }}>
+            모델 기준정보
+          </h1>
+          <p style={{ fontSize: 12, color: "var(--text-4)", marginTop: 3 }}>총 {models.length}종 등록</p>
+        </div>
+        <Button
+          onPress={() => { setEditTarget(undefined); setShowForm(true) }}
+          style={{
+            background: "linear-gradient(135deg, #2563EB, #1D4ED8)",
+            color: "white", border: "none",
+            padding: "9px 18px", borderRadius: 8,
+            fontSize: 13, fontWeight: 600, cursor: "pointer",
+            boxShadow: "0 4px 12px rgba(37,99,235,0.3)",
+            display: "flex", alignItems: "center", gap: 6,
+          }}
         >
-          + 모델 추가
-        </button>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2v12M2 8h12" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+          </svg>
+          모델 추가
+        </Button>
       </div>
-      <div className="bg-white rounded-lg border overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
-            <tr>
-              <th className="px-3 py-2 text-left font-medium text-gray-600">코드</th>
-              <th className="px-3 py-2 text-left font-medium text-gray-600">모델명</th>
-              <th className="px-3 py-2 text-center font-medium text-gray-600">카테고리</th>
-              <th className="px-3 py-2 text-center font-medium text-gray-600">조립공수</th>
-              <th className="px-3 py-2 text-center font-medium text-gray-600">주문수</th>
-              <th className="px-3 py-2 text-center font-medium text-gray-600">BOM</th>
-              <th className="px-3 py-2" />
-            </tr>
-          </thead>
-          <tbody>
-            {models.map((m) => (
-              <tr key={m.id} className="border-b hover:bg-gray-50">
-                <td className="px-3 py-2 font-mono font-semibold text-blue-700">{m.code}</td>
-                <td className="px-3 py-2">{m.name}</td>
-                <td className="px-3 py-2 text-center">
-                  <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded text-xs">{m.category}</span>
-                </td>
-                <td className="px-3 py-2 text-center">{m.assemblyHours}h</td>
-                <td className="px-3 py-2 text-center">{m._count.orders}</td>
-                <td className="px-3 py-2 text-center">{m._count.bomItems}</td>
-                <td className="px-3 py-2">
-                  <button
-                    onClick={() => { setEditTarget(m); setShowForm(true) }}
-                    className="text-xs text-blue-600 hover:underline"
-                  >
-                    수정
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+
+      {/* Table */}
+      <div style={{
+        background: "white",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius-lg)",
+        overflow: "hidden",
+        boxShadow: "var(--shadow-sm)",
+      }}>
+        <Table>
+          <Table.ScrollContainer>
+            <Table.Content aria-label="모델 기준정보">
+              <Table.Header>
+                <Table.Column isRowHeader>코드</Table.Column>
+                <Table.Column>모델명</Table.Column>
+                <Table.Column>카테고리</Table.Column>
+                <Table.Column>조립공수</Table.Column>
+                <Table.Column>주문수</Table.Column>
+                <Table.Column>BOM</Table.Column>
+                <Table.Column> </Table.Column>
+              </Table.Header>
+              <Table.Body>
+                {models.map((m) => (
+                  <Table.Row key={m.id}>
+                    <Table.Cell>
+                      <span style={{ fontFamily: "monospace", fontSize: 12, fontWeight: 700, color: "var(--primary)" }}>
+                        {m.code}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: "var(--text-1)" }}>{m.name}</span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <Chip color="default" className="text-xs">{m.category}</Chip>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{ fontSize: 12, color: "var(--text-2)", fontFamily: "monospace" }}>
+                        {m.assemblyHours}h
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{
+                        fontSize: 12, fontWeight: 600,
+                        color: m._count.orders > 0 ? "var(--primary)" : "var(--text-4)",
+                      }}>
+                        {m._count.orders}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <span style={{
+                        fontSize: 12, fontWeight: 600,
+                        color: m._count.bomItems > 0 ? "var(--green)" : "var(--text-4)",
+                      }}>
+                        {m._count.bomItems}
+                      </span>
+                    </Table.Cell>
+                    <Table.Cell>
+                      <button
+                        onClick={() => { setEditTarget(m); setShowForm(true) }}
+                        style={{
+                          fontSize: 12, color: "var(--primary)", fontWeight: 500,
+                          background: "var(--primary-light)", border: "none",
+                          padding: "3px 10px", borderRadius: 6, cursor: "pointer",
+                          transition: "background 0.15s",
+                        }}
+                        onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--primary-muted)" }}
+                        onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--primary-light)" }}
+                      >
+                        수정
+                      </button>
+                    </Table.Cell>
+                  </Table.Row>
+                ))}
+              </Table.Body>
+            </Table.Content>
+          </Table.ScrollContainer>
+        </Table>
       </div>
+
       {showForm && (
         <ModelForm initial={editTarget} onClose={() => setShowForm(false)} />
       )}

@@ -16,7 +16,7 @@ export default async function BomPage() {
   })
 
   return (
-    <div className="p-6">
+    <div style={{ padding: "28px 32px" }}>
       <BomClient models={models} initialItems={items} />
     </div>
   )

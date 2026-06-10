@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "heroui-migration": {
+      "source": "heroui-inc/heroui",
+      "sourceType": "github",
+      "skillPath": "skills/heroui-migration/SKILL.md",
+      "computedHash": "8056881e481398cf00ac3c137e138260741c744c0fc2ba7dcca3e1ca0a2db76d"
+    }
+  }
+}
